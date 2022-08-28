@@ -42,7 +42,7 @@ const LandingPage = () => {
         try {
             const result = await axios({
                 method: 'GET',
-                url: `${URL_API}/brands?populate=Item,Upload,User`
+                url: `${URL_API}/brands?populate=Item,Upload,User&pageSize=25`
             });
 
             if (result.status === 200) {
