@@ -6,7 +6,7 @@ const getUserAll = async (cb) => {
     try {
         const users = await axios({
             method: 'GET',
-            url: `${URL_API}/users?sort=createdAt&direction=desc&page=1&pageSize=10&q`
+            url: `${URL_API}/users?sort=createdAt&direction=desc&page=1&pageSize=50&q`
         });
         cb(users.data);
     } catch (err) {

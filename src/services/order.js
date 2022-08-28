@@ -18,7 +18,7 @@ const getOrderBySeller = async (cb, userID) => {
     try {
         const orders = await axios({
             method: 'GET',
-            url: `${URL_API}/orders?populate=Item.Brand,User&filters[Item][UserId]=${userID}`
+            url: `${URL_API}/orders?populate=Item.Brand,User&filters[Item][UserId]=${userID}&pageSize=50`
         });
         cb(orders.data);
     } catch (err) {
