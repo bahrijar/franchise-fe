@@ -1,4 +1,4 @@
-import { AppBar, Box, Button, Container, CssBaseline, Grid, Stack, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Button, Container, CssBaseline, Grid, Stack, Toolbar, Typography, Link as Link2 } from '@mui/material';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { styled, useTheme } from '@mui/material/styles';
 import useProfile from 'hooks/useProfile';
@@ -91,6 +91,18 @@ const CustomLayout = () => {
                 {/* main content */}
                 <Outlet />
             </Container>
+
+            <Stack direction="row" justifyContent="center" padding={5}>
+                <Typography
+                    variant="subtitle2"
+                    component={Link2}
+                    href="https://franchise-be.herokuapp.com/api-docs/"
+                    target="_blank"
+                    underline="hover"
+                >
+                    Dokumentasi API
+                </Typography>
+            </Stack>
         </div>
     );
 };
