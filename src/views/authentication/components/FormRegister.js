@@ -300,7 +300,7 @@ const Register = ({ ...others }) => {
                                         id="outlined-adornment-email-name"
                                         type="text"
                                         value={values.legal_number}
-                                        name="name_brand"
+                                        name="legal_number"
                                         onBlur={handleBlur}
                                         onChange={handleChange}
                                         inputProps={{}}
