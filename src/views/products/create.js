@@ -8,6 +8,8 @@ import { useNavigate } from 'react-router-dom';
 // project imports
 import { addProducts, getProducts } from '../../services/product';
 import useProfile from 'hooks/useProfile';
+import { getBrandById } from 'services/brand';
+import { getUserById } from 'services/user';
 
 // ==============================|| SAMPLE PAGE ||============================== //
 
@@ -18,36 +20,31 @@ const AddProductsPage = () => {
     // const [isLoading, setLoading] = useState(true);
     // const [brandImg, setBrandImg] = useState([]);
 
-    const [products, setProducts] = useState([]);
-
-    const getData = () => {
-        getProducts((result) => {
-            const data = result.data.map((value) => {
-                value = {
-                    ...value,
-                    image: null
-                };
-                if (value.Upload != null) {
-                    value.image = value.Upload.path;
-                }
-                return value;
-            });
-            setProducts(data);
-        });
-    };
-
-    useEffect(() => {
-        getData();
-    }, []);
-
     const [form, setForm] = useState({
         name: '',
         price: 0,
         description: '',
         UserId: profile.id,
-        BrandId: profile.Brand.id,
+        BrandId: '',
         image: ''
     });
+
+    const getData = () => {
+        getUserById(
+            (result) => {
+                setForm({
+                    ...form,
+                    BrandId: result.data.Brand.id
+                });
+            },
+            profile.id,
+            '?populate=Brand'
+        );
+    };
+
+    useEffect(() => {
+        getData();
+    }, []);
 
     const submitHandler = async () => {
         const tambah = await addProducts(form);

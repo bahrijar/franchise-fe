@@ -15,11 +15,11 @@ const getUserAll = async (table, cb) => {
     }
 };
 
-const getUserById = async (cb, id) => {
+const getUserById = async (cb, id, params) => {
     try {
         const users = await axios({
             method: 'GET',
-            url: `${URL_API}/users/${id}`
+            url: `${URL_API}/users/${id}${params}`
         });
         cb(users.data);
     } catch (err) {

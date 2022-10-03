@@ -10,6 +10,7 @@ import { getProductById, updateProduct } from 'services/product';
 import MainCard from 'ui-component/cards/MainCard';
 import useProfile from 'hooks/useProfile';
 import { URL_DOMAIN } from '../../core/constant';
+import { getUserById } from 'services/user';
 
 // ==============================|| SAMPLE PAGE ||============================== //
 
@@ -25,22 +26,28 @@ const EditProductPage = () => {
         price: 0,
         description: '',
         UserId: profile.id,
-        BrandId: profile.Brand.id,
+        BrandId: '',
         images: ''
     });
 
     useEffect(() => {
-        getProductById((result) => {
-            setProductImg(result.data.Upload.path ?? null);
-            setForm({
-                name: result.data.name,
-                images: result.data.Upload.path ?? null,
-                price: result.data.price,
-                BrandId: result.data.BrandId,
-                description: result.data.description,
-                id: result.data.id
-            });
-        }, params.id);
+        getUserById(
+            (resultBrand) => {
+                getProductById((result) => {
+                    setProductImg(result.data.Upload.path ?? null);
+                    setForm({
+                        name: result.data.name,
+                        images: result.data.Upload.path ?? null,
+                        price: result.data.price,
+                        BrandId: resultBrand.data.Brand.id,
+                        description: result.data.description,
+                        id: result.data.id
+                    });
+                }, params.id);
+            },
+            profile.id,
+            '?populate=Brand'
+        );
     }, []);
 
     const submitHandler = () => {

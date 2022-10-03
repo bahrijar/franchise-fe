@@ -6,6 +6,7 @@ import { getBrandBySeller, updateBrand } from 'services/brand';
 import MainCard from 'ui-component/cards/MainCard';
 import moment from 'moment';
 import { URL_DOMAIN } from '../../core/constant';
+import { getUserById } from 'services/user';
 
 const MyBrandPage = () => {
     const [isLoading, setLoading] = useState(true);
@@ -26,20 +27,30 @@ const MyBrandPage = () => {
 
     const [profile] = useProfile();
 
+    const getData = () => {
+        getUserById(
+            (resultUser) => {
+                getBrandBySeller((result) => {
+                    setBrandImg(result.data.Upload?.path ?? null);
+                    setLoading(false);
+                    setForm({
+                        name: result.data.name,
+                        images: result.data.Upload?.path ?? null,
+                        totalEmployees: result.data.totalEmployees,
+                        startOperation: result.data.startOperation,
+                        category: result.data.category,
+                        description: result.data.description,
+                        id: result.data.id
+                    });
+                }, resultUser.data.Brand.id);
+            },
+            profile.id,
+            '?populate=Brand'
+        );
+    };
+
     useEffect(() => {
-        getBrandBySeller((result) => {
-            setBrandImg(result.data.Upload?.path ?? null);
-            setLoading(false);
-            setForm({
-                name: result.data.name,
-                images: result.data.Upload?.path ?? null,
-                totalEmployees: result.data.totalEmployees,
-                startOperation: result.data.startOperation,
-                category: result.data.category,
-                description: result.data.description,
-                id: result.data.id
-            });
-        }, profile?.Brand?.id);
+        getData();
     }, []);
 
     console.log(form);
@@ -105,8 +116,8 @@ const MyBrandPage = () => {
                                     >
                                         <MenuItem value="Industri Makanan & Minuman">Industri Makanan & Minuman</MenuItem>
                                         <MenuItem value="Industri Ritel">Industri Ritel</MenuItem>
-                                        <MenuItem value="Industri kecantikan dan kesehatan">Industri kecantikan dan kesehatan</MenuItem>
-                                        <MenuItem value="Industri pendidikan non formal">Industri pendidikan non formal</MenuItem>
+                                        <MenuItem value="Industri Kecantikan & Kesehatan">Industri Kecantikan & Kesehatan</MenuItem>
+                                        <MenuItem value="Industri Pendidikan Non Formal">Industri Pendidikan Non Formal</MenuItem>
                                     </Select>
                                 </FormControl>
                             </Grid>

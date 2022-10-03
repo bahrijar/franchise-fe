@@ -18,7 +18,10 @@ const DashboardSeller = () => {
         try {
             const result = await axios({
                 method: 'GET',
-                url: `${URL_API}/summary/${profile.id}`
+                url: `${URL_API}/summary/seller`,
+                headers: {
+                    Authorization: `Bearer ${profile.jwt}`
+                }
             });
             if (result.status === 200) {
                 const { data } = result.data;
