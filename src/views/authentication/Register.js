@@ -41,7 +41,7 @@ const Register = () => {
                                                         gutterBottom
                                                         variant={matchDownSM ? 'h3' : 'h2'}
                                                     >
-                                                        Sign up
+                                                        Sign up Test
                                                     </Typography>
                                                     <Typography
                                                         variant="caption"
