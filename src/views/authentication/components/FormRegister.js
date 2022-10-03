@@ -345,9 +345,7 @@ const Register = ({ ...others }) => {
                                         <MenuItem value="Industri Makanan & Minuman">Industri Makanan & Minuman</MenuItem>
                                         <MenuItem value="Industri Ritel">Industri Ritel</MenuItem>
                                         <MenuItem value="Industri Kecantikan & Kesehatan">Industri Kecantikan & Kesehatan</MenuItem>
-                                        <MenuItem value="Industri Pendidikan Non Formal">
-                                            Industri Pendidikan Non Formal
-                                        </MenuItem>
+                                        <MenuItem value="Industri Pendidikan Non Formal">Industri Pendidikan Non Formal</MenuItem>
                                     </Select>
                                     {touched.category && errors.category && (
                                         <FormHelperText error id="standard-weight-helper-text--register">
