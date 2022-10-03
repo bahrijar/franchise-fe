@@ -122,6 +122,7 @@ const Register = ({ ...others }) => {
                     role: '',
                     no_telp: '',
                     name_brand: '',
+                    legal_number: '',
                     total_employee: '',
                     start_operation: '',
                     category: '',
@@ -286,6 +287,19 @@ const Register = ({ ...others }) => {
                                         id="outlined-adornment-email-name"
                                         type="text"
                                         value={values.name_brand}
+                                        name="name_brand"
+                                        onBlur={handleBlur}
+                                        onChange={handleChange}
+                                        inputProps={{}}
+                                    />
+                                </FormControl>
+
+                                <FormControl fullWidth sx={{ ...theme.typography.customInput }}>
+                                    <InputLabel htmlFor="outlined-adornment-name">No. SIUP</InputLabel>
+                                    <OutlinedInput
+                                        id="outlined-adornment-email-name"
+                                        type="text"
+                                        value={values.legal_number}
                                         name="name_brand"
                                         onBlur={handleBlur}
                                         onChange={handleChange}
