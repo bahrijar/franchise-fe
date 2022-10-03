@@ -120,6 +120,7 @@ const Register = ({ ...others }) => {
                     password: '',
                     name: '',
                     role: '',
+                    no_telp: '',
                     name_brand: '',
                     total_employee: '',
                     start_operation: '',
@@ -130,7 +131,8 @@ const Register = ({ ...others }) => {
                     email: Yup.string().email('Must be a valid email').max(255).required('Email is required'),
                     password: Yup.string().max(255).required('Password is required'),
                     name: Yup.string().max(255).required('Full Name is required'),
-                    role: Yup.string().max(255).required('Role is required')
+                    role: Yup.string().max(255).required('Role is required'),
+                    no_telp: Yup.string().max(255).required('Phone Number is required')
                 })}
                 onSubmit={async (values, { setErrors, setStatus, setSubmitting }) => {
                     try {
@@ -221,6 +223,24 @@ const Register = ({ ...others }) => {
                             {touched.password && errors.password && (
                                 <FormHelperText error id="standard-weight-helper-text-password-register">
                                     {errors.password}
+                                </FormHelperText>
+                            )}
+                        </FormControl>
+
+                        <FormControl fullWidth error={Boolean(touched.no_telp && errors.no_telp)} sx={{ ...theme.typography.customInput }}>
+                            <InputLabel htmlFor="outlined-adornment-notelp-register">Phone Number</InputLabel>
+                            <OutlinedInput
+                                id="outlined-adornment-notelp-register"
+                                type="no_telp"
+                                value={values.no_telp}
+                                name="no_telp"
+                                onBlur={handleBlur}
+                                onChange={handleChange}
+                                inputProps={{}}
+                            />
+                            {touched.no_telp && errors.no_telp && (
+                                <FormHelperText error id="standard-weight-helper-text--register">
+                                    {errors.no_telp}
                                 </FormHelperText>
                             )}
                         </FormControl>
@@ -324,12 +344,9 @@ const Register = ({ ...others }) => {
                                     >
                                         <MenuItem value="Industri Makanan & Minuman">Industri Makanan & Minuman</MenuItem>
                                         <MenuItem value="Industri Ritel">Industri Ritel</MenuItem>
-                                        <MenuItem value="Industri kecantikan dan kesehatan">Industri kecantikan dan kesehatan</MenuItem>
-                                        <MenuItem
-                                            value="Industri pendidikan non formal
-"
-                                        >
-                                            Industri pendidikan non formal
+                                        <MenuItem value="Industri Kecantikan & Kesehatan">Industri Kecantikan & Kesehatan</MenuItem>
+                                        <MenuItem value="Industri Pendidikan Non Formal">
+                                            Industri Pendidikan Non Formal
                                         </MenuItem>
                                     </Select>
                                     {touched.category && errors.category && (
