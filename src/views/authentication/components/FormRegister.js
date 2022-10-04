@@ -87,7 +87,11 @@ const Register = ({ ...others }) => {
                 setIsLoading(false);
                 if (val.status !== 500) {
                     setUsers(val);
-                    localStorage.setItem('users', JSON.stringify(val.data.data));
+                    const userInfo = {
+                        ...val.data.data,
+                        jwt: val.data.jwt
+                    };
+                    localStorage.setItem('users', JSON.stringify(userInfo));
                     if (val.data.data.role === 'buyer') {
                         navigate('/');
                     } else {

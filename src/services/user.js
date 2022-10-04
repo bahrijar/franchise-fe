@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import { URL_API } from '../core/constant';
@@ -58,6 +59,7 @@ const addUser = async (user) => {
             name_brand: nameBrand,
             total_employee: totalEmployees,
             start_operation: startOperation,
+            legal_number,
             category
         } = user;
 
@@ -76,6 +78,7 @@ const addUser = async (user) => {
                 password,
                 name,
                 role,
+                legal_number,
                 brand: {
                     name: nameBrand,
                     totalEmployees,
