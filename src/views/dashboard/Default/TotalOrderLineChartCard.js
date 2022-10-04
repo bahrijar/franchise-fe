@@ -52,7 +52,7 @@ const CardWrapper = styled(MainCard)(({ theme }) => ({
 
 // ==============================|| DASHBOARD - TOTAL ORDER LINE CHART CARD ||============================== //
 
-const TotalOrderLineChartCard = ({ isLoading, value1, value2, value3, text1, text2, text3 }) => {
+const TotalOrderLineChartCard = ({ isLoading, value, text }) => {
     const theme = useTheme();
 
     return (
@@ -63,18 +63,13 @@ const TotalOrderLineChartCard = ({ isLoading, value1, value2, value3, text1, tex
                 <CardWrapper border={false} content={false}>
                     <Box sx={{ p: 2.25 }}>
                         <Grid container direction="column">
-                            <Grid item>
-                                <Grid container justifyContent="space-between" />
-                            </Grid>
                             <Grid item sx={{ mb: 0.75 }}>
                                 <Grid container alignItems="center">
                                     <Grid item xs={6}>
                                         <Grid container alignItems="center">
                                             <Grid item>
                                                 <Typography sx={{ fontSize: '2.125rem', fontWeight: 500, mr: 1, mt: 1.75, mb: 0.75 }}>
-                                                    {value1}
-                                                    {value2}
-                                                    {value3}
+                                                    {value}
                                                 </Typography>
                                             </Grid>
                                             <Grid item xs={12}>
@@ -85,9 +80,7 @@ const TotalOrderLineChartCard = ({ isLoading, value1, value2, value3, text1, tex
                                                         color: theme.palette.primary[200]
                                                     }}
                                                 >
-                                                    {text1}
-                                                    {text2}
-                                                    {text3}
+                                                    {text}
                                                 </Typography>
                                             </Grid>
                                         </Grid>

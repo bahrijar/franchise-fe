@@ -1,3 +1,4 @@
+/* eslint-disable radix */
 import { Grid } from '@mui/material';
 import { gridSpacing } from 'store/constant';
 import { useEffect, useState } from 'react';
@@ -48,18 +49,18 @@ const DashboardSeller = () => {
                 <Grid container spacing={gridSpacing}>
                     <Grid item lg={4} md={6} sm={6} xs={12}>
                         <TotalOrderLineChartCard
-                            value1={summarys.totalProducts}
-                            text1="Total Product"
+                            value={summarys.totalProducts}
+                            text="Total Product"
                             style={{
                                 background: `linear-gradient(210.04deg, ${theme.palette.warning.dark} -50.94%, rgba(144, 202, 249, 0) 83.49%)`
                             }}
                         />
                     </Grid>
                     <Grid item lg={4} md={6} sm={6} xs={12}>
-                        <TotalOrderLineChartCard value2={summarys.totalOrders} text2="Total Order" />
+                        <TotalOrderLineChartCard value={summarys.totalOrders} text="Total Order" />
                     </Grid>
                     <Grid item lg={4} md={6} sm={6} xs={12}>
-                        <TotalOrderLineChartCard value2={toRupiah(summarys.totalIncome || 0)} text2="Total Income" />
+                        <TotalOrderLineChartCard value={toRupiah(parseInt(summarys.totalIncome) || 0)} text="Total Income" />
                     </Grid>
                 </Grid>
             </Grid>
