@@ -10,6 +10,7 @@ import { addProducts, getProducts } from '../../services/product';
 import useProfile from 'hooks/useProfile';
 import { getBrandById } from 'services/brand';
 import { getUserById } from 'services/user';
+import { URL_DOMAIN } from 'core/constant';
 
 // ==============================|| SAMPLE PAGE ||============================== //
 
@@ -82,12 +83,16 @@ const AddProductsPage = () => {
                     </Grid>
                     <Grid item xs={7}>
                         <span item xs={4}>
-                            Image
+                            Gambar
                         </span>
                         <Button variant="contained" component="label" style={{ 'margin-left': '15px' }}>
                             Upload File
                             <input type="file" hidden onChange={(e) => setForm({ ...form, image: e.target.files[0] })} />
                         </Button>
+                        <br />
+                        <Grid item xs={6} mt={2}>
+                            {form.image && <img src={URL.createObjectURL(form.image)} alt={form.name} width="300" loading="lazy" />}
+                        </Grid>
                     </Grid>
                     <Grid item xs={7}>
                         <span>Deskripsi</span>
