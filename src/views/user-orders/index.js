@@ -1,4 +1,6 @@
+/* eslint-disable radix */
 // material-ui
+import { FamilyRestroomTwoTone } from '@mui/icons-material';
 import {
     Typography,
     Button,
@@ -38,12 +40,17 @@ const UserOrdersPage = () => {
 
     const [dataOrders, setDataOrders] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [params, setParams] = useState({
+        sort: '&sort=createdAt&direction=desc',
+        limit: 30,
+        page: 1
+    });
 
     const get = async () => {
         try {
             const result = await axios({
                 method: 'GET',
-                url: `${URL_API}/orders?populate=*&filters[User][id]=${profile.id}&paranoid=false`
+                url: `${URL_API}/orders?page=${params.page}&pageSize=${params.limit}${params.sort}&populate=*&filters[User][id]=${profile.id}&paranoid=false`
             });
 
             if (result.status === 200) {
@@ -166,11 +173,31 @@ const UserOrdersPage = () => {
                         }
                     },
                     {
+                        name: 'price',
+                        label: 'JUMLAH PEMBAYARAN',
+                        options: {
+                            filter: false,
+                            sort: false,
+                            customBodyRender: (value, tableMeta) => (
+                                <Typography>{toRupiah(parseInt(value) + parseInt(tableMeta.rowData[6]))}</Typography>
+                            )
+                        }
+                    },
+                    {
                         name: 'status',
                         label: 'status',
                         options: {
                             filter: false,
                             sort: false
+                        }
+                    },
+                    {
+                        name: 'fee',
+                        label: 'status',
+                        options: {
+                            filter: false,
+                            sort: false,
+                            display: false
                         }
                     }
                     // ,

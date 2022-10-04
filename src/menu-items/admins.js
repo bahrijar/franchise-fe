@@ -7,11 +7,12 @@ import {
     IconBuildingStore,
     IconOutlet,
     IconBuilding,
-    IconDashboard
+    IconDashboard,
+    IconCash
 } from '@tabler/icons';
 
 // constant
-const icons = { IconBrandChrome, IconHelp, IconUsers, IconReceipt, IconBuildingStore, IconOutlet, IconBuilding, IconDashboard };
+const icons = { IconBrandChrome, IconHelp, IconUsers, IconReceipt, IconBuildingStore, IconOutlet, IconBuilding, IconDashboard, IconCash };
 
 // ==============================|| SAMPLE PAGE & DOCUMENTATION MENU ITEMS ||============================== //
 
@@ -84,6 +85,14 @@ const admins = {
                     url: '/app/brands'
                 }
             ]
+        },
+        {
+            id: 'withdraw',
+            title: 'Withdraws',
+            type: 'item',
+            url: '/app/withdraw',
+            icon: icons.IconCash,
+            breadcrumbs: false
         }
     ]
 };

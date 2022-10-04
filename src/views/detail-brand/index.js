@@ -1,3 +1,4 @@
+/* eslint-disable radix */
 // material-ui
 import { LoadingButton } from '@mui/lab';
 import {
@@ -27,7 +28,7 @@ import { IMG_DEFAULT, URL_API, URL_DOMAIN } from 'core/constant';
 import useProfile from 'hooks/useProfile';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import toRupiah from 'utils/toRupiah';
@@ -38,6 +39,7 @@ const DetailBrandPage = () => {
     const [profile] = useProfile();
 
     const params = useParams();
+    const navigate = useNavigate();
 
     const [isFound, setIsFound] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -49,7 +51,8 @@ const DetailBrandPage = () => {
         statusPayment: null,
         userId: profile?.id,
         price: 0,
-        itemId: null
+        itemId: null,
+        paymentChannel: null
     });
 
     const get = async () => {
@@ -93,16 +96,38 @@ const DetailBrandPage = () => {
     const createOrder = async () => {
         setIsSubmitted(true);
         try {
+            let price = form.price;
+
+            switch (form.statusPayment) {
+                case 'dp':
+                    price = form.price * 0.25;
+                    break;
+                case 'cicilan':
+                    price = form.price / 36;
+                    break;
+
+                default:
+                    break;
+            }
+
+            const data = {
+                ...form,
+                price: parseInt(price),
+                fee: 50000,
+                paymentMethod: 'bank_transfer'
+            };
+
             const result = await axios({
                 method: 'POST',
                 url: `${URL_API}/orders`,
-                data: form
+                data
             });
 
             if (result.status === 200) {
                 Swal.fire('Berhasil', 'Permintaan Berhasil Dilakukan', 'success');
                 setIsSubmitted(false);
                 // setIsFound(true);
+                navigate('/pesanan-saya');
             }
         } catch (error) {
             setIsSubmitted(false);
@@ -232,10 +257,7 @@ const DetailBrandPage = () => {
                                     )}
 
                                     <FormControl fullWidth sx={{ marginTop: 1 }}>
-                                        <Typography sx={{ fontSize: 14, fontWeight: 700 }} marginTop={2}>
-                                            ATM BCA : 112366322 <br /> Atas Nama : PT BukaFrenchise <br />
-                                        </Typography>
-                                        Transfer dengan nominal :
+                                        Nominal Pembayaran :
                                         {form.statusPayment === 'dp' ? (
                                             <>
                                                 <Typography sx={{ fontSize: 16, fontWeight: 900, color: '#5555ef' }} marginTop={2}>
@@ -275,14 +297,16 @@ const DetailBrandPage = () => {
                                     </FormControl>
 
                                     <FormControl fullWidth sx={{ marginTop: 4 }}>
-                                        <InputLabel id="demo-simple-select-label">Pembayaran</InputLabel>
+                                        <InputLabel id="demo-simple-select-label">Jenis Pembayaran</InputLabel>
                                         <Select
                                             labelId="demo-simple-select-label"
                                             id="demo-simple-select"
                                             label="Pembayaran"
                                             name="statusPayment"
                                             value={form.statusPayment}
-                                            onChange={(e) => setForm({ ...form, statusPayment: e.target.value })}
+                                            onChange={(e) => {
+                                                setForm({ ...form, statusPayment: e.target.value });
+                                            }}
                                         >
                                             <MenuItem value="dp">DP</MenuItem>
                                             <MenuItem value="cicilan">Cicilan</MenuItem>
@@ -291,10 +315,28 @@ const DetailBrandPage = () => {
                                     </FormControl>
 
                                     {profile.role === 'buyer' && (
+                                        <FormControl fullWidth sx={{ marginTop: 4 }}>
+                                            <InputLabel id="demo-simple-select-label">Pilih Bank</InputLabel>
+                                            <Select
+                                                labelId="demo-simple-select-label"
+                                                id="demo-simple-select"
+                                                label="Pilih Bank"
+                                                name="paymentChannel"
+                                                value={form.paymentChannel}
+                                                onChange={(e) => setForm({ ...form, paymentChannel: e.target.value })}
+                                            >
+                                                <MenuItem value="bni">VA BNI</MenuItem>
+                                                <MenuItem value="bri">VA BRI</MenuItem>
+                                                <MenuItem value="bca">VA BCA</MenuItem>
+                                            </Select>
+                                        </FormControl>
+                                    )}
+
+                                    {profile.role === 'buyer' && (
                                         <LoadingButton
                                             sx={{ marginTop: 5 }}
                                             variant="contained"
-                                            disabled={form.itemId === null || form.statusPayment === null}
+                                            disabled={form.itemId === null || form.statusPayment === null || form.paymentChannel === null}
                                             disableElevation
                                             color="secondary"
                                             fullWidth
