@@ -166,54 +166,37 @@ const UserOrdersPage = () => {
                         }
                     },
                     {
-                        name: 'id',
-                        label: 'STATUS',
+                        name: 'status',
+                        label: 'status',
                         options: {
                             filter: false,
-                            sort: false,
-                            customBodyRender: (value) => {
-                                const data = dataOrders.find((item) => item.id === value);
-                                return (
-                                    <>
-                                        {data.deletedAt === null ? (
-                                            <Chip
-                                                label="Pengajuan diproses"
-                                                color="success"
-                                                sx={{ borderRadius: 2, marginTop: 0.5, bgcolor: '#E4F3EA', color: '#059659' }}
-                                            />
-                                        ) : (
-                                            <Chip
-                                                label="Pengajuan dibatalkan"
-                                                color="error"
-                                                sx={{ borderRadius: 2, marginTop: 0.5, bgcolor: '#FFD1D1', color: '#E00755' }}
-                                            />
-                                        )}
-                                    </>
-                                );
-                            }
-                        }
-                    },
-                    {
-                        name: 'id',
-                        label: 'TINDAKAN',
-                        options: {
-                            filter: false,
-                            sort: false,
-                            customBodyRender: (value) => {
-                                const data = dataOrders.find((item) => item.id === value);
-
-                                return (
-                                    <>
-                                        {data.deletedAt === null && (
-                                            <Button variant="text" color="error" onClick={() => handleCancel(value)} sx={{ mr: 1 }}>
-                                                Batalkan
-                                            </Button>
-                                        )}
-                                    </>
-                                );
-                            }
+                            sort: false
                         }
                     }
+                    // ,
+                    // {
+                    //     name: 'id',
+                    //     label: 'TINDAKAN',
+                    //     options: {
+                    //         filter: false,
+                    //         sort: false,
+                    //         customBodyRender: (value) => {
+                    //             const data = dataOrders.find((item) => item.id === value);
+
+                    //             if ('status' === 'Pengajuan Diproses') {
+                    //                 return (
+                    //                     <>
+                    //                         {data.deletedAt === null && (
+                    //                             <Button variant="text" color="error" onClick={() => handleCancel(value)} sx={{ mr: 1 }}>
+                    //                                 Batalkan
+                    //                             </Button>
+                    //                         )}
+                    //                     </>
+                    //                 );
+                    //             }
+                    //         }
+                    //     }
+                    // }
                 ]}
             />
         </>

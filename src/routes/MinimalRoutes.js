@@ -7,6 +7,7 @@ import UserOrderPage from 'views/user-orders';
 
 import CustomLayout from 'layout/CustomLayout';
 import ProtectedRoute from './ProtectedRoute';
+import UserProfilePage from 'views/profile';
 // ==============================|| AUTHENTICATION ROUTING ||============================== //
 
 const LandingRoutes = {
@@ -19,7 +20,7 @@ const LandingRoutes = {
         },
         {
             path: '/profile',
-            element: <ProtectedRoute component={UserOrderPage} roles={['buyer']} />
+            element: <ProtectedRoute component={UserProfilePage} roles={['buyer']} />
         },
         {
             path: '/pesanan-saya',
