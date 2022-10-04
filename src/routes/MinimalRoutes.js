@@ -18,6 +18,10 @@ const LandingRoutes = {
             element: <LandingPage />
         },
         {
+            path: '/profile',
+            element: <ProtectedRoute component={UserOrderPage} roles={['buyer']} />
+        },
+        {
             path: '/pesanan-saya',
             element: <ProtectedRoute component={UserOrderPage} roles={['buyer']} />
         },

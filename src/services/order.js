@@ -41,13 +41,15 @@ const getOrderById = async (cb, id) => {
 const updateOrderById = async (value, id) => {
     try {
         const formData = {
-            statusPayment: value.statusPayment
+            status: value.status
         };
         const users = await axios({
             method: 'PUT',
             url: `${URL_API}/orders/${id}`,
             data: formData
         });
+
+        Swal.fire('Berhasil', 'Edit Order Berhasil!', 'success');
         console.log(users);
     } catch (err) {
         console.log(err);

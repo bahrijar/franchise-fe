@@ -17,13 +17,13 @@ const EditOrderPage = () => {
     const [order, setOrder] = useState({});
 
     const [form, setForm] = useState({
-        statusPayment: ''
+        status: ''
     });
 
     useEffect(() => {
         getOrderById((result) => {
             setOrder({ ...result.data });
-            setForm({ statusPayment: result.data.statusPayment });
+            setForm({ status: result.data.status });
         }, params.id);
     }, []);
 
@@ -112,13 +112,14 @@ const EditOrderPage = () => {
                                     </FormControl>
                                 </Grid>
                                 <Grid item xs={6}>
-                                    <span>Status Payment</span>
+                                    <span>Jenis Pembayaran</span>
                                     <FormControl fullWidth>
                                         <FormControl fullWidth>
                                             <Select
+                                                disabled
                                                 id="demo-simple-select"
                                                 name="statusPayment"
-                                                value={form.statusPayment}
+                                                value={order.statusPayment}
                                                 onChange={(e) => setForm({ ...form, statusPayment: e.target.value })}
                                             >
                                                 <MenuItem value="dp">DP</MenuItem>
@@ -128,7 +129,44 @@ const EditOrderPage = () => {
                                         </FormControl>
                                     </FormControl>
                                 </Grid>
-
+                                {order.status === 'Pengajuan Diproses' ? (
+                                    <Grid item xs={12}>
+                                        <span>Status</span>
+                                        <FormControl fullWidth>
+                                            <FormControl fullWidth>
+                                                <Select
+                                                    id="demo-simple-select"
+                                                    name="status"
+                                                    value={form.status}
+                                                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                                                >
+                                                    <MenuItem value="Terdaftar">Terdaftar</MenuItem>
+                                                    <MenuItem value="Dibatalkan">Dibatalkan</MenuItem>
+                                                </Select>
+                                            </FormControl>
+                                        </FormControl>
+                                    </Grid>
+                                ) : (
+                                    <Grid item xs={12}>
+                                        <span>Status</span>
+                                        <FormControl fullWidth>
+                                            <FormControl fullWidth>
+                                                <Select
+                                                    disabled
+                                                    id="demo-simple-select"
+                                                    name="status"
+                                                    value={order.status}
+                                                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                                                >
+                                                    <MenuItem value="Terdaftar">Terdaftar</MenuItem>
+                                                    <MenuItem value="Ditolak">Ditolak</MenuItem>
+                                                    <MenuItem value="Menunggu Pembayaran">Menunggu Pembayaran</MenuItem>
+                                                    <MenuItem value="Kedaluwarsa">Kedaluwarsa</MenuItem>
+                                                </Select>
+                                            </FormControl>
+                                        </FormControl>
+                                    </Grid>
+                                )}
                                 <Grid item xs={12}>
                                     <Button variant="contained" sx={{ mr: 1 }} color="success" onClick={() => submitHandler()}>
                                         Edit Orders

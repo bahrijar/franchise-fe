@@ -62,6 +62,14 @@ const CustomLayout = () => {
                         {profile !== null && (
                             <Grid item spacing={2}>
                                 {profile.role === 'buyer' && (
+                                    <Link to="/profile" style={{ textDecoration: 'none' }}>
+                                        <Button sx={{ marginRight: 3 }} color="secondary">
+                                            Profile
+                                        </Button>{' '}
+                                        &nbsp;
+                                    </Link>
+                                )}
+                                {profile.role === 'buyer' && (
                                     <Link to="/pesanan-saya" style={{ textDecoration: 'none' }}>
                                         <Button sx={{ marginRight: 3 }} color="secondary">
                                             Pesanan Saya

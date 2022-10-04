@@ -27,7 +27,8 @@ const ListOrderPage = () => {
                         email: value.User.email,
                         statusPayment: value.statusPayment,
                         price: value.Item.price,
-                        brand: value.Item.Brand.name
+                        brand: value.Item.Brand.name,
+                        status: value.status
                     };
 
                     return value;
@@ -44,7 +45,8 @@ const ListOrderPage = () => {
                         email: value.User.email,
                         statusPayment: value.statusPayment,
                         price: value.Item.price,
-                        brand: value.Item.Brand.name
+                        brand: value.Item.Brand.name,
+                        status: value.status
                     };
                     if (value.Upload != null) {
                         value.image = value.Upload.path;
@@ -109,7 +111,14 @@ const ListOrderPage = () => {
         },
         {
             name: 'statusPayment',
-            label: 'Status Pembayaran',
+            label: 'Jenis Pembayaran',
+            options: {
+                filter: false
+            }
+        },
+        {
+            name: 'status',
+            label: 'Status',
             options: {
                 filter: false
             }
