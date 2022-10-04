@@ -160,6 +160,7 @@ const EditOrderPage = () => {
                                                 >
                                                     <MenuItem value="Terdaftar">Terdaftar</MenuItem>
                                                     <MenuItem value="Ditolak">Ditolak</MenuItem>
+                                                    <MenuItem value="Dibatalkan">Dibatalkan</MenuItem>
                                                     <MenuItem value="Menunggu Pembayaran">Menunggu Pembayaran</MenuItem>
                                                     <MenuItem value="Kedaluwarsa">Kedaluwarsa</MenuItem>
                                                 </Select>
