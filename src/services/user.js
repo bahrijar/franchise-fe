@@ -16,7 +16,7 @@ const getUserAll = async (table, cb) => {
     }
 };
 
-const getUserById = async (cb, id, params) => {
+const getUserById = async (cb, id, params = '') => {
     try {
         const users = await axios({
             method: 'GET',
