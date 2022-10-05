@@ -17,6 +17,8 @@ const ListUserPage = Loadable(lazy(() => import('views/users/list')));
 const EditUserPage = Loadable(lazy(() => import('views/users/edit')));
 const ListOrderPage = Loadable(lazy(() => import('views/orders/list')));
 const WithdrawPage = Loadable(lazy(() => import('views/withdraw')));
+const BannersPage = Loadable(lazy(() => import('views/banners')));
+const BannersAddEditPage = Loadable(lazy(() => import('views/banners/AddEditBanner')));
 
 // Seller page routing
 const CreateProductPage = Loadable(lazy(() => import('views/products/create')));
@@ -84,6 +86,18 @@ const MainRoutes = {
         {
             path: '/withdraw',
             element: <ProtectedRoute component={WithdrawPage} roles={['admin']} />
+        },
+        {
+            path: '/banners',
+            element: <ProtectedRoute component={BannersPage} roles={['admin']} />
+        },
+        {
+            path: '/banners/add',
+            element: <ProtectedRoute component={BannersAddEditPage} roles={['admin']} />
+        },
+        {
+            path: '/banners/edit/:id',
+            element: <ProtectedRoute component={BannersAddEditPage} roles={['admin']} />
         }
     ]
 };
