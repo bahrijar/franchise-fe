@@ -30,21 +30,35 @@ const getUserById = async (cb, id, params = '') => {
 
 const updateUserById = async (values, id) => {
     try {
-        const { name, email } = values;
-        const formData = {
-            name,
-            email
+        const formData = new FormData();
+
+        const { name, image } = values;
+
+        const tempObj = {
+            name
         };
 
-        const users = await axios({
+        if (typeof image === 'object') {
+            formData.append('image', image);
+        }
+
+        formData.append('data', JSON.stringify(tempObj));
+
+        const user = await axios({
             method: 'PUT',
             url: `${URL_API}/users/${id}`,
-            data: formData
+            data: formData,
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
         });
 
-        Swal.fire('Success', 'Ubah Users Berhasil', 'success');
-        return users;
+        Swal.fire('Berhasil', 'Data Berhasil Diubah!', 'success');
+
+        return user;
     } catch (err) {
+        console.log(err);
+        Swal.fire('Gagal', err.response.data.message, 'error');
         return err;
     }
 };
