@@ -185,7 +185,7 @@ const UserOrdersPage = () => {
                     },
                     {
                         name: 'status',
-                        label: 'status',
+                        label: 'STATUS',
                         options: {
                             filter: false,
                             sort: false

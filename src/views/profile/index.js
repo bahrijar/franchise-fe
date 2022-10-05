@@ -1,118 +1,69 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable react-hooks/exhaustive-deps */
 // material-ui
-import { Button, Typography, Avatar, Grid, FormControl, TextField, Select, MenuItem, } from '@mui/material';
-import axios from 'axios';
+import { Button, Avatar, Grid, FormControl, Input, InputLabel } from '@mui/material';
 import { URL_API } from 'core/constant';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { getUserAll } from 'services/user';
+import { useNavigate, useParams } from 'react-router';
+import { getUserById, updateUserById } from 'services/user';
 
 // project imports
 import MainCard from 'ui-component/cards/MainCard';
-import moment from 'moment';
-import { CenterFocusStrong } from '@mui/icons-material';
+import useProfile from 'hooks/useProfile';
 
 // ==============================|| SAMPLE PAGE ||============================== //
 
 const UserProfilePage = () => {
-  const [users, setUsers] = useState([]);
+  const [profile] = useProfile();
+  const navigate = useNavigate();
 
-  const get = () => {
-    // AXIOS
-    // console.log('@GETTT');
-  };
-
-  const deleteData = (id) => {
-    // HIT API
-    const res = {
-      status: 200
-    };
-
-    if (res.status === 200) {
-      get();
-    }
-  };
+  const [form, setForm] = useState({
+    name: '',
+    phoneNumber: ''
+  });
 
   useEffect(() => {
-    // const getBrandAll = async (cb) => {
-    axios({
-      method: 'GET',
-      url: `${URL_API}/users?populate=Upload`
-    }).then((result) => {
-      // setTest(1);
-    });
-
-    // };
+    getUserById((result) => {
+      setForm({ ...result.data });
+    }, profile.id);
   }, []);
 
-  // useEffect(() => {
-  //     console.log(test, '@TESSTTT2');
-
-  //     // return () => {
-  //     //     second;
-  //     // };
-  // }, [test?.number2]);
-
-  // useEffect(() => {
-  //     const intervals = setInterval(() => {
-  //         console.log(test?.number1);
-  //     }, 1000);
-
-  //     return () => {
-  //         setTest({ ...test, number1: 0 });
-  //     };
-  // }, []);
+  const submitHandler = () => {
+    updateUserById(form, profile.id).then(() => navigate('/'));
+  };
 
   return (
-    <MainCard title="Pengaturan Akun" justifyItems="center" alignItems="center">
-      {/* {a} */}
-      <Avatar style={{
-        width: 200,
-        height: 200,
-      }} />
-      <br />
-      <Grid item xs={12}>
-        <Button variant="contained" sx={{ mr: 1 }} color="success">
-          Ubah Gambar
-        </Button>
-      </Grid>
-      <br />
+    <MainCard title="Pengaturan Akun" justifyItems="center" alignItems="center"
+      justifyContent="center">
       <Grid container spacing={2}>
         <Grid item xs={7} justifyItems="center" alignItems="center">
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <span>Username</span>
               <FormControl fullWidth>
-                <TextField
-                  fullWidth
+                <InputLabel>Nama</InputLabel>
+                <Input
+                  aria-describedby="my-helper-text"
+                  value={form.name}
                   required
-                  id="outlined-required"
-                  size="small"
-                  // value={order.Item.Brand.name}
-                  style={{ 'margin-top': '8px' }}
-                  disabled
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
                 />
               </FormControl>
             </Grid>
             <Grid item xs={12}>
-              <span>Password</span>
               <FormControl fullWidth>
-                <TextField
-                  fullWidth
+                <InputLabel>Nomor Telepon</InputLabel>
+                <Input
+                  type="phoneNumber"
+                  aria-describedby="my-helper-text"
+                  value={form.phoneNumber}
                   required
-                  id="outlined-required"
-                  size="small"
-                  // value={order.Item.price}
-                  style={{ 'margin-top': '8px' }}
-                  disabled
+                  onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
                 />
               </FormControl>
             </Grid>
-
             <Grid item xs={12}>
-              <Button variant="contained" sx={{ mr: 1 }} color="success">
-                Edit Profile
+              <Button variant="contained" sx={{ mr: 1 }} color="success" onClick={() => submitHandler()}>
+                Edit User
               </Button>
             </Grid>
           </Grid>

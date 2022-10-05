@@ -4,6 +4,7 @@ import { lazy } from 'react';
 import MainLayout from 'layout/MainLayout';
 import Loadable from 'ui-component/Loadable';
 import ProtectedRoute from './ProtectedRoute';
+import ProfileSeller from 'views/profile/profileSeller';
 
 // dashboard routing
 const Dashboard = Loadable(lazy(() => import('views/dashboard')));
@@ -24,6 +25,7 @@ const BannersAddEditPage = Loadable(lazy(() => import('views/banners/AddEditBann
 const CreateProductPage = Loadable(lazy(() => import('views/products/create')));
 const MyBrandPage = Loadable(lazy(() => import('views/brands/mybrand')));
 const EditOrderPage = Loadable(lazy(() => import('views/orders/edit')));
+const EditUserPageSeller = Loadable(lazy(() => import('views/profile/profileSeller')));
 
 // ==============================|| MAIN ROUTING ||============================== //
 
@@ -98,6 +100,10 @@ const MainRoutes = {
         {
             path: '/banners/edit/:id',
             element: <ProtectedRoute component={BannersAddEditPage} roles={['admin']} />
+        },
+        {
+            path: '/profile',
+            element: <ProtectedRoute component={ProfileSeller} roles={['seller']} />
         }
     ]
 };

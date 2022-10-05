@@ -17,6 +17,7 @@ const EditUserPage = () => {
     const [form, setForm] = useState({
         name: '',
         email: '',
+        phoneNumber: '',
         role: ''
     });
 
@@ -55,6 +56,18 @@ const EditUserPage = () => {
                                     value={form.email}
                                     required
                                     onChange={(e) => setForm({ ...form, email: e.target.value })}
+                                />
+                            </FormControl>
+                        </Grid>
+                        <Grid item xs={7}>
+                            <FormControl fullWidth>
+                                <InputLabel>Nomor Telepon</InputLabel>
+                                <Input
+                                    type="phoneNumber"
+                                    aria-describedby="my-helper-text"
+                                    value={form.phoneNumber}
+                                    required
+                                    onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
                                 />
                             </FormControl>
                         </Grid>

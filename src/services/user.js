@@ -32,10 +32,13 @@ const updateUserById = async (values, id) => {
     try {
         const formData = new FormData();
 
-        const { name, image } = values;
-
+        const { name, phoneNumber, bank_name, bank_account, legal_number, image } = values;
         const tempObj = {
-            name
+            name,
+            phoneNumber,
+            bank_name,
+            bank_account,
+            legal_number
         };
 
         if (typeof image === 'object') {

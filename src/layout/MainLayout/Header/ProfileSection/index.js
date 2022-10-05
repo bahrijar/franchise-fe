@@ -40,6 +40,7 @@ import User1 from 'assets/images/users/user-round.svg';
 import { IconLogout, IconSearch, IconSettings, IconUser } from '@tabler/icons';
 import useProfile from 'hooks/useProfile';
 import { IMG_DEFAULT, URL_DOMAIN } from 'core/constant';
+import { AccountCircle } from '@mui/icons-material';
 
 // ==============================|| PROFILE MENU ||============================== //
 
@@ -62,6 +63,10 @@ const ProfileSection = () => {
     const handleLogout = async () => {
         localStorage.clear();
         window.location.href = '/';
+    };
+
+    const profilePage = () => {
+        navigate('/app/profile/');
     };
 
     const handleClose = (event) => {
@@ -185,6 +190,16 @@ const ProfileSection = () => {
                                                     }
                                                 }}
                                             >
+                                                <ListItemButton
+                                                    sx={{ borderRadius: `${customization.borderRadius}px` }}
+                                                    selected={selectedIndex === 4}
+                                                    onClick={profilePage}
+                                                >
+                                                    <ListItemIcon>
+                                                        <AccountCircle stroke={1.5} size="1.3rem" />
+                                                    </ListItemIcon>
+                                                    <ListItemText primary={<Typography variant="body2">Profile</Typography>} />
+                                                </ListItemButton>
                                                 <ListItemButton
                                                     sx={{ borderRadius: `${customization.borderRadius}px` }}
                                                     selected={selectedIndex === 4}
