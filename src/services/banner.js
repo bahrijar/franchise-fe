@@ -54,7 +54,7 @@ const createBanner = async (values, token) => {
             }
         });
 
-        Swal.fire('Berhasil', 'Banner Berhasil Diubah!', 'success');
+        Swal.fire('Berhasil', 'Banner Berhasil Ditambahkan!', 'success');
 
         return withdraw;
     } catch (err) {
