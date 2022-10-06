@@ -104,7 +104,7 @@ const CustomLayout = () => {
                 <Typography
                     variant="subtitle2"
                     component={Link2}
-                    href="https://franchise-be.herokuapp.com/api-docs/"
+                    href="https://bukafranchise-api.onrender.com/api-docs/"
                     target="_blank"
                     underline="hover"
                 >
