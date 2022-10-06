@@ -14,63 +14,60 @@ import useProfile from 'hooks/useProfile';
 // ==============================|| SAMPLE PAGE ||============================== //
 
 const UserProfilePage = () => {
-  const [profile] = useProfile();
-  const navigate = useNavigate();
+    const [profile] = useProfile();
+    const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    name: '',
-    phoneNumber: ''
-  });
+    const [form, setForm] = useState({
+        name: '',
+        phoneNumber: ''
+    });
 
-  useEffect(() => {
-    getUserById((result) => {
-      setForm({ ...result.data });
-    }, profile.id);
-  }, []);
+    useEffect(() => {
+        getUserById((result) => {
+            setForm({ ...result.data });
+        }, profile.id);
+    }, []);
 
-  const submitHandler = () => {
-    updateUserById(form, profile.id).then(() => navigate('/'));
-  };
+    const submitHandler = () => {
+        updateUserById(form, profile.id).then(() => navigate('/'));
+    };
 
-  return (
-    <MainCard title="Pengaturan Akun" justifyItems="center" alignItems="center"
-      justifyContent="center">
-      <Grid container spacing={2}>
-        <Grid item xs={7} justifyItems="center" alignItems="center">
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <FormControl fullWidth>
-                <InputLabel>Nama</InputLabel>
-                <Input
-                  aria-describedby="my-helper-text"
-                  value={form.name}
-                  required
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-              </FormControl>
+    return (
+        <MainCard title="Pengaturan Akun" justifyItems="center" alignItems="center" justifyContent="center">
+            <Grid container justifyContent="center" spacing={2}>
+                <Grid item xs={9} container direction="column" spacing={3}>
+                    <Grid item>
+                        <FormControl fullWidth>
+                            <InputLabel>Nama</InputLabel>
+                            <Input
+                                aria-describedby="my-helper-text"
+                                value={form.name}
+                                required
+                                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            />
+                        </FormControl>
+                    </Grid>
+                    <Grid item>
+                        <FormControl fullWidth>
+                            <InputLabel>Nomor Telepon</InputLabel>
+                            <Input
+                                type="phoneNumber"
+                                aria-describedby="my-helper-text"
+                                value={form.phoneNumber}
+                                required
+                                onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
+                            />
+                        </FormControl>
+                    </Grid>
+                </Grid>
+                <Grid item xs={12} textAlign="center">
+                    <Button variant="contained" sx={{ mr: 1 }} color="success" onClick={() => submitHandler()}>
+                        Edit User
+                    </Button>
+                </Grid>
             </Grid>
-            <Grid item xs={12}>
-              <FormControl fullWidth>
-                <InputLabel>Nomor Telepon</InputLabel>
-                <Input
-                  type="phoneNumber"
-                  aria-describedby="my-helper-text"
-                  value={form.phoneNumber}
-                  required
-                  onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
-                />
-              </FormControl>
-            </Grid>
-            <Grid item xs={12}>
-              <Button variant="contained" sx={{ mr: 1 }} color="success" onClick={() => submitHandler()}>
-                Edit User
-              </Button>
-            </Grid>
-          </Grid>
-        </Grid>
-      </Grid>
-    </MainCard>
-  );
+        </MainCard>
+    );
 };
 
 export default UserProfilePage;

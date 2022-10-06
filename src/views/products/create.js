@@ -82,9 +82,7 @@ const AddProductsPage = () => {
                         />
                     </Grid>
                     <Grid item xs={7}>
-                        <span item xs={4}>
-                            Gambar
-                        </span>
+                        <span>Gambar</span>
                         <Button variant="contained" component="label" style={{ 'margin-left': '15px' }}>
                             Upload File
                             <input type="file" hidden onChange={(e) => setForm({ ...form, image: e.target.files[0] })} />
