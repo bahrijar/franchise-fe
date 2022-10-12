@@ -21,7 +21,22 @@ import toRupiah from 'utils/toRupiah';
 
 // ==============================|| DASHBOARD DEFAULT - TOTAL GROWTH BAR CHART ||============================== //
 
-const TotalLineChartCard = ({ isLoading, data }) => {
+const options = [
+    {
+        label: 'Hari ini',
+        value: 'today'
+    },
+    {
+        label: 'Bulan Ini',
+        value: 'thisMonth'
+    },
+    {
+        label: 'Tahun Ini',
+        value: 'thisYear'
+    }
+];
+
+const TotalLineChartCard = ({ isLoading, data, groupBy, setGroupBy }) => {
     const theme = useTheme();
     const [anchorEl, setAnchorEl] = useState(null);
 
@@ -29,7 +44,9 @@ const TotalLineChartCard = ({ isLoading, data }) => {
         setAnchorEl(event.currentTarget);
     };
 
-    const handleClose = () => {
+    const handleClose = (item) => {
+        setGroupBy(item.value);
+
         setAnchorEl(null);
     };
 
@@ -49,11 +66,22 @@ const TotalLineChartCard = ({ isLoading, data }) => {
             dataLabels: {
                 enabled: false
             },
+            yaxis: {
+                labels: {
+                    formatter(value, timestamp, opts) {
+                        return value && toRupiah(value || 0, { formal: false, spaceBeforeUnit: true, floatingPoint: 0 });
+                    }
+                }
+            },
             xaxis: {
                 type: 'category',
                 labels: {
                     formatter(value, timestamp, opts) {
-                        return value && moment(value).format('DD MMM YY');
+                        let format = '';
+                        if (groupBy === 'thisYear') format = 'MMM YY';
+                        if (groupBy === 'thisMonth') format = 'DD MMM';
+                        if (groupBy === 'today') format = 'LT';
+                        return value && moment(value).format(format);
                     }
                 }
             },
@@ -86,12 +114,12 @@ const TotalLineChartCard = ({ isLoading, data }) => {
                     <div style="padding:10px;text-align:center;background-color:#030229;color:white;border-radius:10px">
                     Total Data
                     <br/>
-                    <b>${data.y}</b>
+                    <b>${data.totalData}</b>
                     <br/>
                     <br/>
                     Total Transaksi
                     <br/>
-                    <b>${toRupiah(data.totalOrder || 0, { formal: false, spaceBeforeUnit: true, floatingPoint: 0 })}</b>
+                    <b>${toRupiah(data.y || 0, { formal: false, spaceBeforeUnit: true, floatingPoint: 0 })}</b>
                     </div>`;
                 }
             },
@@ -155,12 +183,15 @@ const TotalLineChartCard = ({ isLoading, data }) => {
                                 <Grid item>
                                     <Grid container direction="column" spacing={1}>
                                         <Grid item>
-                                            <Typography variant="h4">Grafik Transaksi Bulan Ini</Typography>
+                                            <Typography variant="h4">
+                                                Grafik Seluruh Order Berhasil{' '}
+                                                {`${options.filter((item) => item.value === groupBy)[0].label}`}
+                                            </Typography>
                                         </Grid>
                                     </Grid>
                                 </Grid>
                                 <Grid item>
-                                    {/* <MoreHorizOutlinedIcon
+                                    <MoreHorizOutlinedIcon
                                         fontSize="small"
                                         sx={{
                                             color: theme.palette.primary[200],
@@ -169,7 +200,7 @@ const TotalLineChartCard = ({ isLoading, data }) => {
                                         aria-controls="menu-popular-card"
                                         aria-haspopup="true"
                                         onClick={handleClick}
-                                    /> */}
+                                    />
                                     <Menu
                                         id="menu-popular-card"
                                         anchorEl={anchorEl}
@@ -186,9 +217,12 @@ const TotalLineChartCard = ({ isLoading, data }) => {
                                             horizontal: 'right'
                                         }}
                                     >
-                                        <MenuItem onClick={handleClose}> Today</MenuItem>
-                                        <MenuItem onClick={handleClose}> This Month</MenuItem>
-                                        <MenuItem onClick={handleClose}> This Year </MenuItem>
+                                        {options.map((item) => (
+                                            <MenuItem selected={item.value === groupBy} onClick={() => handleClose(item)}>
+                                                {' '}
+                                                {item.label}
+                                            </MenuItem>
+                                        ))}
                                     </Menu>
                                 </Grid>
                             </Grid>
@@ -204,7 +238,10 @@ const TotalLineChartCard = ({ isLoading, data }) => {
 };
 
 TotalLineChartCard.propTypes = {
-    isLoading: PropTypes.bool
+    isLoading: PropTypes.bool,
+    data: PropTypes.array,
+    groupBy: PropTypes.string,
+    setGroupBy: PropTypes.func
 };
 
 export default TotalLineChartCard;

@@ -12,6 +12,10 @@ import NewUserCard from './NewUserCard';
 const DashboardAdmin = () => {
     const [summarys, setSummarys] = useState([]);
     const [users, setUsers] = useState([]);
+    const [statisticsOrder, setStatisticsOrder] = useState([]);
+
+    const [groupBy, setGroupBy] = useState('thisMonth');
+
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
 
@@ -26,10 +30,30 @@ const DashboardAdmin = () => {
 
                 setSummarys(data);
                 // console.log(data);
-                setIsLoading(false);
             }
+            setIsLoading(false);
         } catch (err) {
             console.log(err);
+            setIsLoading(false);
+        }
+    };
+
+    const getStatistics = async () => {
+        try {
+            const result = await axios({
+                method: 'GET',
+                url: `${URL_API}/summary/statistics?groupBy=${groupBy}`
+            });
+            if (result.status === 200) {
+                const { data } = result.data;
+
+                setStatisticsOrder(data);
+                // console.log(data);
+            }
+            setIsLoading(false);
+        } catch (err) {
+            console.log(err);
+            setIsLoading(false);
         }
     };
 
@@ -65,6 +89,10 @@ const DashboardAdmin = () => {
         getUsers();
     }, []);
 
+    useEffect(() => {
+        getStatistics();
+    }, [groupBy]);
+
     return (
         <Grid container spacing={gridSpacing}>
             <Grid item xs={12}>
@@ -93,18 +121,13 @@ const DashboardAdmin = () => {
                         <Grid item xs={12} md={12}>
                             <TotalLineChartCard
                                 isLoading={isLoading}
-                                data={[
-                                    {
-                                        x: '2022-10-10T08:25:00.000Z',
-                                        totalOrder: 10000,
-                                        y: 1
-                                    },
-                                    {
-                                        x: '2022-11-10T08:25:00.000Z',
-                                        totalOrder: 5000000,
-                                        y: 5
+                                data={statisticsOrder}
+                                groupBy={groupBy}
+                                setGroupBy={(value) => {
+                                    if (value !== undefined) {
+                                        setGroupBy(value);
                                     }
-                                ]}
+                                }}
                             />
                         </Grid>
                         {/* <Grid item xs={12} md={12}>
