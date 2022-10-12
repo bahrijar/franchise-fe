@@ -1,16 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import moment from 'moment';
 import MUIDataTable from 'mui-datatables';
 import MainCard from 'ui-component/cards/MainCard';
-import { Avatar, Button, Grid } from '@mui/material';
+import { Avatar, Backdrop, Button, CardHeader, CircularProgress, Grid, IconButton } from '@mui/material';
 import { URL_DOMAIN } from 'core/constant';
 import { useNavigate } from 'react-router';
 import { getUserAll } from 'services/user';
+import TextFieldCustom from 'ui-component/TextFieldCustom';
+import { Close, SearchRounded } from '@mui/icons-material';
 
 const ListUserPage = () => {
-    const [users, setUsers] = useState([]);
     const navigate = useNavigate();
 
+    const searchRef = useRef();
+
+    const [isLoading, setIsLoading] = useState(false);
+    const [timer, setTimer] = useState(null);
     const [table, setTable] = useState({
         data: [],
         page: 0,
@@ -21,6 +26,7 @@ const ListUserPage = () => {
     });
 
     const getData = () => {
+        setIsLoading(true);
         getUserAll({ ...table, page: table.page + 1 }, (result) => {
             const { data, meta } = result;
             console.log(result);
@@ -35,6 +41,7 @@ const ListUserPage = () => {
                 return value;
             });
             setTable({ ...table, data: res, count: meta.pagination.total });
+            setIsLoading(false);
         });
     };
 
@@ -48,53 +55,118 @@ const ListUserPage = () => {
         navigate(`/app/users/${id}`);
     };
 
-    const columns = [
-        {
-            name: 'name',
-            label: 'Nama Lengkap',
-            options: {
-                filter: true,
-                sort: true
-            }
-        },
-        {
-            name: 'email',
-            label: 'Email',
-            options: {
-                filter: true,
-                sort: true
-            }
-        },
-        {
-            name: 'role',
-            label: 'Role',
-            options: {
-                filter: false
-            }
-        },
-        {
-            name: 'id',
-            label: 'Action',
-            options: {
-                filter: false,
-                customBodyRender: (value) => (
-                    <>
-                        <Button variant="outlined" color="primary" sx={{ mr: 1 }} onClick={() => edit(value)}>
-                            Edit
-                        </Button>
-                    </>
-                )
-            }
-        }
-    ];
+    const handleClickResetSearch = () => {
+        setTable({
+            ...table,
+            search: ''
+        });
+        searchRef.current.value = '';
+    };
+
+    const handleChangeSearch = (event) => {
+        clearTimeout(timer);
+        const debouncer = setTimeout(() => {
+            setTable({
+                ...table,
+                page: 0,
+                search: `&filters[col][name]=${event.target.value}&filters[col][email]=${event.target.value}`
+            });
+        }, 1000);
+        setTimer(debouncer);
+    };
 
     return (
-        <MainCard title="List Users">
+        <>
+            {isLoading && (
+                <Backdrop sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 9999999 }} open={isLoading}>
+                    <CircularProgress color="inherit" />
+                </Backdrop>
+            )}
+            <Grid container direction="row" justifyContent="space-between" rowGap={2}>
+                <Grid item container xs={12} md={12} lg={6} alignItems="center" spacing={2}>
+                    <Grid item xs={12} md={5} lg={5}>
+                        <TextFieldCustom
+                            placeholder="Cari User"
+                            borderradius={30}
+                            inputRef={searchRef}
+                            style={{ width: '100% !important' }}
+                            endAdornment={
+                                table.search !== '' && table.search !== '&search=' ? (
+                                    <IconButton onClick={handleClickResetSearch} aria-label="delete" size="small" color="error">
+                                        <Close fontSize="inherit" />
+                                    </IconButton>
+                                ) : (
+                                    <SearchRounded />
+                                )
+                            }
+                            onChange={handleChangeSearch}
+                        />
+                    </Grid>
+                </Grid>
+            </Grid>
+            <br />
             <Grid container spacing={2}>
                 <Grid item xs={12} justifyItems="center" alignItems="center">
                     <MUIDataTable
                         data={table.data}
-                        columns={columns}
+                        columns={[
+                            {
+                                name: 'image',
+                                label: 'Gambar',
+                                options: {
+                                    filter: true,
+                                    sort: false,
+                                    customBodyRender: (value) => {
+                                        if (value !== null) {
+                                            return (
+                                                <CardHeader
+                                                    sx={{ padding: 0 }}
+                                                    avatar={<Avatar variant="circular" alt="name" src={`${URL_DOMAIN}${value}`} />}
+                                                />
+                                            );
+                                        }
+                                        return <CardHeader sx={{ padding: 0 }} avatar={<Avatar variant="circular" alt="name" />} />;
+                                    }
+                                }
+                            },
+                            {
+                                name: 'name',
+                                label: 'Nama Lengkap',
+                                options: {
+                                    filter: true,
+                                    sort: true
+                                }
+                            },
+                            {
+                                name: 'email',
+                                label: 'Email',
+                                options: {
+                                    filter: true,
+                                    sort: true
+                                }
+                            },
+                            {
+                                name: 'role',
+                                label: 'Role',
+                                options: {
+                                    filter: false
+                                }
+                            },
+                            {
+                                name: 'id',
+                                label: 'Action',
+                                options: {
+                                    filter: false,
+                                    customBodyRender: (value) => (
+                                        <>
+                                            <Button variant="outlined" color="primary" sx={{ mr: 1 }} onClick={() => edit(value)}>
+                                                Edit
+                                            </Button>
+                                        </>
+                                    )
+                                }
+                            }
+                        ]}
                         options={{
                             page: table.page,
                             limit: table.limit,
@@ -129,7 +201,7 @@ const ListUserPage = () => {
                     />
                 </Grid>
             </Grid>
-        </MainCard>
+        </>
     );
 };
 

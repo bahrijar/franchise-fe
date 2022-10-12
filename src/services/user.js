@@ -7,7 +7,7 @@ const getUserAll = async (table, cb) => {
     try {
         const users = await axios({
             method: 'GET',
-            url: `${URL_API}/users?page=${table.page}&pageSize=${table.limit}${table.sort}&q`
+            url: `${URL_API}/users?populate=Upload&page=${table.page}&pageSize=${table.limit}${table.sort}${table.search}`
         });
         cb(users.data);
     } catch (err) {

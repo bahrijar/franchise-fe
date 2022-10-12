@@ -42,7 +42,7 @@ const getProducts = async (table, cb, filter) => {
     try {
         const result = await axios({
             method: 'GET',
-            url: `${URL_API}/items?page=${table.page}&pageSize=${table.limit}&populate=Brand,Upload,User${table.sort}${filter}`
+            url: `${URL_API}/items?page=${table.page}&pageSize=${table.limit}&populate=Brand,Upload,User${table.sort}${table.search}${filter}`
         });
         cb(result.data);
     } catch (err) {

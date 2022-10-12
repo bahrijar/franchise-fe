@@ -5,9 +5,13 @@ import { gridSpacing } from 'store/constant';
 import EarningCard from '../Default/EarningCard';
 import { URL_API } from '../../../core/constant';
 import axios from 'axios';
+import TotalLineChartCard from './TotalLineChartCard';
+import { getUserAll } from 'services/user';
+import NewUserCard from './NewUserCard';
 
 const DashboardAdmin = () => {
     const [summarys, setSummarys] = useState([]);
+    const [users, setUsers] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
 
@@ -29,9 +33,36 @@ const DashboardAdmin = () => {
         }
     };
 
+    const getUsers = () => {
+        getUserAll(
+            {
+                page: 1,
+                limit: 7,
+                count: 0,
+                sort: '&sort=createdAt&direction=desc',
+                search: ''
+            },
+            (result) => {
+                const { data } = result;
+                const res = data.map((value) => {
+                    value = {
+                        ...value,
+                        image: null
+                    };
+                    if (value.Upload != null) {
+                        value.image = value.Upload.path;
+                    }
+                    return value;
+                });
+                setUsers(res);
+            }
+        );
+    };
+
     useEffect(() => {
         setIsLoading(true);
         getSummarys();
+        getUsers();
     }, []);
 
     return (
@@ -52,6 +83,36 @@ const DashboardAdmin = () => {
                     <Grid item lg={3} md={3} sm={6} xs={12}>
                         <EarningCard value4={summarys.totalBrand} text2="Total Brand" />
                         {/* <TotalOrderLineChartCard /> */}
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <Grid item xs={12}>
+                <Grid container spacing={gridSpacing}>
+                    <Grid container direction="row" rowGap={3} item xs={12} md={8}>
+                        <Grid item xs={12} md={12}>
+                            <TotalLineChartCard
+                                isLoading={isLoading}
+                                data={[
+                                    {
+                                        x: '2022-10-10T08:25:00.000Z',
+                                        totalOrder: 10000,
+                                        y: 1
+                                    },
+                                    {
+                                        x: '2022-11-10T08:25:00.000Z',
+                                        totalOrder: 5000000,
+                                        y: 5
+                                    }
+                                ]}
+                            />
+                        </Grid>
+                        {/* <Grid item xs={12} md={12}>
+                            <NewUserCard isLoading={isLoading} data={users} />
+                        </Grid> */}
+                    </Grid>
+                    <Grid item xs={12} md={4}>
+                        <NewUserCard isLoading={isLoading} data={users} />
                     </Grid>
                 </Grid>
             </Grid>

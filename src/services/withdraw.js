@@ -6,11 +6,11 @@ const getWithdrawAll = async (table, cb) => {
     try {
         const withdraws = await axios({
             method: 'GET',
-            url: `${URL_API}/withdraws?populate=User.Upload,Upload&page=${table.page}&pageSize=${table.limit}${table.sort}`
+            url: `${URL_API}/withdraws?populate=User.Upload,Upload&page=${table.page}&pageSize=${table.limit}${table.sort}${table.search}${table.filterStatus}`
         });
         cb(withdraws.data);
     } catch (err) {
-        console.log(err);
+        throw new Error(err.message);
     }
 };
 

@@ -28,8 +28,8 @@ const sellers = {
             breadcrumbs: false
         },
         {
-            id: 'products',
-            title: 'Products',
+            id: 'product',
+            title: 'Product',
             type: 'collapse',
             icon: icons.IconBuildingStore,
             children: [
@@ -48,8 +48,8 @@ const sellers = {
             ]
         },
         {
-            id: 'brands',
-            title: 'Brands',
+            id: 'brand',
+            title: 'Brand',
             type: 'collapse',
             icon: icons.IconBuilding,
             children: [
@@ -62,8 +62,8 @@ const sellers = {
             ]
         },
         {
-            id: 'orders',
-            title: 'Orders',
+            id: 'order',
+            title: 'Order',
             type: 'collapse',
             icon: icons.IconReceipt,
             children: [

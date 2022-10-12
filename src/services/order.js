@@ -2,27 +2,27 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import { URL_API } from '../core/constant';
 
-const getOrderAll = async (cb) => {
+const getOrderAll = async (table, cb) => {
     try {
         const orders = await axios({
             method: 'GET',
-            url: `${URL_API}/orders?populate=Item.Brand,User`
+            url: `${URL_API}/orders?populate=Item.Brand,User&page=${table.page}&pageSize=${table.limit}${table.sort}${table.search}`
         });
         cb(orders.data);
     } catch (err) {
-        console.log(err);
+        throw new Error(err.message);
     }
 };
 
-const getOrderBySeller = async (cb, userID) => {
+const getOrderBySeller = async (table, cb, userID) => {
     try {
         const orders = await axios({
             method: 'GET',
-            url: `${URL_API}/orders?populate=Item.Brand,User&filters[Item][UserId]=${userID}&pageSize=50`
+            url: `${URL_API}/orders?populate=Item.Brand,User&filters[Item][UserId]=${userID}&page=${table.page}&pageSize=${table.limit}${table.sort}${table.search}`
         });
         cb(orders.data);
     } catch (err) {
-        console.log(err);
+        throw new Error(err.message);
     }
 };
 

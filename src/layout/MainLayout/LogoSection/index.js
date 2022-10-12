@@ -11,7 +11,8 @@ import Logo from 'ui-component/Logo';
 
 const LogoSection = () => (
     <ButtonBase disableRipple component={Link} to={config.defaultPath}>
-        <Typography sx={{ fontFamily: 'Poppins', fontSize: 24, fontWeight: 500 }}>
+        <Logo width={30} />
+        <Typography sx={{ ml: 2, mr: 2, fontFamily: 'Poppins', fontSize: 18, fontWeight: 500 }}>
             Buka<span style={{ color: '#673ab7' }}>franchise</span>
         </Typography>
     </ButtonBase>

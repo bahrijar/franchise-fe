@@ -2,15 +2,15 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 import { URL_API } from '../core/constant';
 
-const getBrandAll = async (cb) => {
+const getBrandAll = async (table, cb) => {
     try {
         const brands = await axios({
             method: 'GET',
-            url: `${URL_API}/brands?populate=Upload`
+            url: `${URL_API}/brands?populate=Upload&page=${table.page}&pageSize=${table.limit}${table.sort}${table.search}`
         });
         cb(brands.data);
     } catch (err) {
-        console.log(err);
+        throw new Error(err.message);
     }
 };
 

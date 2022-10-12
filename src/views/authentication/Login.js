@@ -26,7 +26,10 @@ const Login = () => {
                         <Grid item sx={{ m: { xs: 1, sm: 3 }, mb: 0 }}>
                             <AuthCardWrapper>
                                 <Grid container spacing={2} alignItems="center" justifyContent="center">
-                                    <Grid item sx={{ mb: 3 }}>
+                                    <Grid item>
+                                        <Logo />
+                                    </Grid>
+                                    <Grid item sx={{ mb: 2 }} xs={12} textAlign="center">
                                         <Typography sx={{ fontFamily: 'Poppins', fontSize: 24, fontWeight: 500 }}>
                                             Buka<span style={{ color: '#673ab7' }}>franchise</span>
                                         </Typography>

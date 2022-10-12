@@ -180,7 +180,7 @@ const Banners = () => {
                     onColumnSortChange: (changedColumn, direction) => {
                         setTable({
                             ...table,
-                            sort: `&sort=${changedColumn}:${direction}`
+                            sort: `&sort=${changedColumn}&direction=${direction}`
                         });
                     },
                     customToolbarSelect: (selectedRows, displayData, setSelectedRows) =>

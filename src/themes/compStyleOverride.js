@@ -108,7 +108,7 @@ export default function componentStyleOverrides(theme) {
                         borderColor: theme.colors?.grey400
                     },
                     '&:hover $notchedOutline': {
-                        borderColor: theme.colors?.primaryLight
+                        borderColor: theme.colors?.secondaryLight
                     },
                     '&.MuiInputBase-multiline': {
                         padding: 1
@@ -146,7 +146,7 @@ export default function componentStyleOverrides(theme) {
                     width: '4px'
                 },
                 valueLabel: {
-                    color: theme?.colors?.primaryLight
+                    color: theme?.colors?.secondaryLight
                 }
             }
         },

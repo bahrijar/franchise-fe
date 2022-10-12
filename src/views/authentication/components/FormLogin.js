@@ -35,6 +35,7 @@ import AnimateButton from 'ui-component/extended/AnimateButton';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { login } from 'services/user';
+import TextFieldCustom from 'ui-component/TextFieldCustom';
 
 // ============================|| FIREBASE - LOGIN ||============================ //
 
@@ -90,15 +91,15 @@ const FormLogin = ({ ...others }) => {
             </Backdrop>
             <Grid container direction="column" justifyContent="center" spacing={2}>
                 <Grid item xs={8} container alignItems="center" justifyContent="center">
-                    <Box sx={{ mb: 2 }}>
-                        <Typography variant="subtitle1">Sign in with Email address</Typography>
+                    <Box sx={{ mb: 3 }}>
+                        <Typography variant="subtitle1">Masukan informasi akun untuk sign in</Typography>
                     </Box>
                 </Grid>
             </Grid>
 
             <Formik
                 initialValues={{
-                    email: 'admin@gmail.com',
+                    email: 'admin@bukafranchise.com',
                     password: 'test1234',
                     submit: null
                 }}
@@ -125,73 +126,56 @@ const FormLogin = ({ ...others }) => {
             >
                 {({ errors, handleBlur, handleChange, handleSubmit, isSubmitting, touched, values }) => (
                     <form noValidate onSubmit={handleSubmit} {...others}>
-                        <FormControl fullWidth error={Boolean(touched.email && errors.email)} sx={{ ...theme.typography.customInput }}>
-                            <InputLabel htmlFor="outlined-adornment-email-login">Email Address</InputLabel>
-                            <OutlinedInput
-                                id="outlined-adornment-email-login"
-                                type="email"
-                                value={values.email}
-                                name="email"
-                                onBlur={handleBlur}
-                                onChange={handleChange}
-                                label="Email Addres"
-                                inputProps={{}}
-                            />
+                        <TextFieldCustom
+                            error={Boolean(touched.email && errors.email)}
+                            placeholder="Alamat Email"
+                            label="Alamat email"
+                            onChange={handleChange}
+                            id="email"
+                            value={values.email}
+                            styleFormControl={{ marginBottom: 3 }}
+                            onBlur={handleBlur}
+                            inputProps={{}}
+                        >
                             {touched.email && errors.email && (
                                 <FormHelperText error id="standard-weight-helper-text-email-login">
                                     {errors.email}
                                 </FormHelperText>
                             )}
-                        </FormControl>
+                        </TextFieldCustom>
 
-                        <FormControl
-                            fullWidth
+                        <TextFieldCustom
                             error={Boolean(touched.password && errors.password)}
-                            sx={{ ...theme.typography.customInput }}
+                            placeholder="Kata Sandi"
+                            label="Kata Sandi"
+                            onChange={handleChange}
+                            id="password"
+                            value={values.password}
+                            styleFormControl={{ marginBottom: 3 }}
+                            onBlur={handleBlur}
+                            inputProps={{}}
+                            type={showPassword ? 'text' : 'password'}
+                            endAdornment={
+                                <InputAdornment position="end">
+                                    <IconButton
+                                        aria-label="toggle password visibility"
+                                        onClick={handleClickShowPassword}
+                                        onMouseDown={handleMouseDownPassword}
+                                        edge="end"
+                                        size="large"
+                                    >
+                                        {showPassword ? <Visibility /> : <VisibilityOff />}
+                                    </IconButton>
+                                </InputAdornment>
+                            }
                         >
-                            <InputLabel htmlFor="outlined-adornment-password-login">Password</InputLabel>
-                            <OutlinedInput
-                                id="outlined-adornment-password-login"
-                                type={showPassword ? 'text' : 'password'}
-                                value={values.password}
-                                name="password"
-                                onBlur={handleBlur}
-                                onChange={handleChange}
-                                endAdornment={
-                                    <InputAdornment position="end">
-                                        <IconButton
-                                            aria-label="toggle password visibility"
-                                            onClick={handleClickShowPassword}
-                                            onMouseDown={handleMouseDownPassword}
-                                            edge="end"
-                                            size="large"
-                                        >
-                                            {showPassword ? <Visibility /> : <VisibilityOff />}
-                                        </IconButton>
-                                    </InputAdornment>
-                                }
-                                label="Password"
-                                inputProps={{}}
-                            />
                             {touched.password && errors.password && (
-                                <FormHelperText error id="standard-weight-helper-text-password-login">
+                                <FormHelperText error id="standard-weight-helper-text-email-login">
                                     {errors.password}
                                 </FormHelperText>
                             )}
-                        </FormControl>
-                        <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1}>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={checked}
-                                        onChange={(event) => setChecked(event.target.checked)}
-                                        name="checked"
-                                        color="primary"
-                                    />
-                                }
-                                label="Remember me"
-                            />
-                        </Stack>
+                        </TextFieldCustom>
+
                         {errors.submit && (
                             <Box sx={{ mt: 3 }}>
                                 <FormHelperText error>{errors.submit}</FormHelperText>

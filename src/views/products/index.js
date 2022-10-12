@@ -1,17 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getProducts, removeProduct } from 'services/product';
 import MUIDataTable from 'mui-datatables';
 import MainCard from 'ui-component/cards/MainCard';
-import { Avatar, Button, Grid } from '@mui/material';
+import { Avatar, Backdrop, Button, CircularProgress, Grid, IconButton } from '@mui/material';
 import { URL_DOMAIN } from 'core/constant';
 import toRupiah from 'utils/toRupiah';
 import useProfile from 'hooks/useProfile';
+import TextFieldCustom from 'ui-component/TextFieldCustom';
+import { Close, SearchRounded } from '@mui/icons-material';
 
 const ProductsPage = () => {
+    const searchRef = useRef();
+
     const navigate = useNavigate();
     const [profile] = useProfile();
 
+    const [isLoading, setIsLoading] = useState(false);
+    const [timer, setTimer] = useState(null);
     const [table, setTable] = useState({
         data: [],
         page: 0,
@@ -23,6 +29,7 @@ const ProductsPage = () => {
 
     const getData = () => {
         const filter = profile.role === 'seller' ? `&userId=${profile.id}` : '';
+        setIsLoading(true);
         getProducts(
             { ...table, page: table.page + 1 },
             (result) => {
@@ -38,10 +45,13 @@ const ProductsPage = () => {
                     return value;
                 });
                 setTable({ ...table, data, count: result.meta.pagination.total });
+                setIsLoading(false);
                 // console.log(data);
             },
             filter
-        );
+        ).catch((err) => {
+            setIsLoading(false);
+        });
     };
 
     useEffect(() => {
@@ -57,10 +67,30 @@ const ProductsPage = () => {
         navigate(`/app/products/${id}`);
     };
 
+    const handleClickResetSearch = () => {
+        setTable({
+            ...table,
+            search: ''
+        });
+        searchRef.current.value = '';
+    };
+
+    const handleChangeSearch = (event) => {
+        clearTimeout(timer);
+        const debouncer = setTimeout(() => {
+            setTable({
+                ...table,
+                page: 0,
+                search: `&filters[col][name]=${event.target.value}`
+            });
+        }, 1000);
+        setTimer(debouncer);
+    };
+
     const columns = [
         {
             name: 'name',
-            label: 'Nama Product',
+            label: 'Nama Produk',
             options: {
                 filter: true,
                 sort: true
@@ -97,8 +127,8 @@ const ProductsPage = () => {
             name: `brandName`,
             label: 'Brand',
             options: {
-                filter: false,
-                sort: false
+                filter: true,
+                sort: true
             }
         },
         {
@@ -123,7 +153,35 @@ const ProductsPage = () => {
     ];
 
     return (
-        <MainCard title="List Products">
+        <>
+            {isLoading && (
+                <Backdrop sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 9999999 }} open={isLoading}>
+                    <CircularProgress color="inherit" />
+                </Backdrop>
+            )}
+            <Grid container direction="row" justifyContent="space-between" rowGap={2}>
+                <Grid item container xs={12} md={12} lg={6} alignItems="center" spacing={2}>
+                    <Grid item xs={12} md={5} lg={5}>
+                        <TextFieldCustom
+                            placeholder="Cari nama produk"
+                            borderradius={30}
+                            inputRef={searchRef}
+                            style={{ width: '100% !important' }}
+                            endAdornment={
+                                table.search !== '' && table.search !== '&search=' ? (
+                                    <IconButton onClick={handleClickResetSearch} aria-label="delete" size="small" color="error">
+                                        <Close fontSize="inherit" />
+                                    </IconButton>
+                                ) : (
+                                    <SearchRounded />
+                                )
+                            }
+                            onChange={handleChangeSearch}
+                        />
+                    </Grid>
+                </Grid>
+            </Grid>
+            <br />
             <Grid container spacing={2}>
                 <Grid item xs={12} justifyItems="center" alignItems="center">
                     <MUIDataTable
@@ -154,16 +212,23 @@ const ProductsPage = () => {
                                 }
                             },
                             onColumnSortChange: (changedColumn, direction) => {
-                                setTable({
-                                    ...table,
-                                    sort: `&sort=${changedColumn}&direction=${direction}`
-                                });
+                                if (changedColumn === 'brandName') {
+                                    setTable({
+                                        ...table,
+                                        sort: `&sort=Brand.name&direction=${direction}`
+                                    });
+                                } else {
+                                    setTable({
+                                        ...table,
+                                        sort: `&sort=${changedColumn}&direction=${direction}`
+                                    });
+                                }
                             }
                         }}
                     />
                 </Grid>
             </Grid>
-        </MainCard>
+        </>
     );
 };
 
