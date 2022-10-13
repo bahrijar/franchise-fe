@@ -27,13 +27,14 @@ const EditBrandPage = () => {
         description: ''
     });
 
-    useEffect(() => {
+    const get = () => {
+        console.log('okwaokeoakokeokaw');
         getBrandById((result) => {
             setBrands(result.data);
-            setBrandImg(result.data.Upload.path ?? null);
+            setBrandImg(result.data.Upload?.path ?? null);
             setForm({
                 name: result.data.name,
-                images: result.data.Upload.path ?? null,
+                images: result.data.Upload?.path ?? null,
                 totalEmployees: result.data.totalEmployees,
                 startOperation: result.data.startOperation,
                 category: result.data.category,
@@ -41,11 +42,17 @@ const EditBrandPage = () => {
                 id: result.data.id
             });
         }, params.id);
+    };
+
+    useEffect(() => {
+        get();
     }, []);
 
     const submitHandler = () => {
         updateBrand(form).then(() => navigate('/app/brands'));
     };
+
+    console.log(form);
 
     return (
         <MainCard title="Edit Brand">

@@ -20,9 +20,10 @@ const getBrandById = async (cb, id) => {
             method: 'GET',
             url: `${URL_API}/brands/${id}?populate=Upload`
         });
-        return cb(brands.data);
+
+        cb(brands.data);
     } catch (err) {
-        return err;
+        throw new Error(err.message);
     }
 };
 
