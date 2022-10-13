@@ -33,6 +33,7 @@ const updateUserById = async (values, id) => {
         const formData = new FormData();
 
         const { name, phoneNumber, bank_name, bank_account, legal_number, image } = values;
+
         const tempObj = {
             name,
             phoneNumber,
