@@ -205,9 +205,9 @@ const BannersAddEdit = ({ ...others }) => {
                                                 size="small"
                                                 inputProps={{}}
                                             />
-                                            {touched.title && errors.title && (
+                                            {touched.startDate && errors.startDate && (
                                                 <FormHelperText error id="standard-weight-helper-text-email-login">
-                                                    {errors.title}
+                                                    {errors.startDate}
                                                 </FormHelperText>
                                             )}
                                         </FormControl>
@@ -227,9 +227,9 @@ const BannersAddEdit = ({ ...others }) => {
                                                 size="small"
                                                 inputProps={{}}
                                             />
-                                            {touched.title && errors.title && (
+                                            {touched.endDate && errors.endDate && (
                                                 <FormHelperText error id="standard-weight-helper-text-email-login">
-                                                    {errors.title}
+                                                    {errors.endDate}
                                                 </FormHelperText>
                                             )}
                                         </FormControl>
