@@ -87,12 +87,12 @@ const ProfileSeller = () => {
                   label="Pilih Bank"
                   onChange={(e) => setForm({ ...form, bank_name: e.target.value })}
                 >
-                  <MenuItem value={0}>BCA</MenuItem>
-                  <MenuItem value={1}>BRI</MenuItem>
-                  <MenuItem value={2}>MANDIRI</MenuItem>
-                  <MenuItem value={3}>BSI</MenuItem>
-                  <MenuItem value={4}>BNI</MenuItem>
-                  <MenuItem value={5}>BTN</MenuItem>
+                  <MenuItem value="BCA">BCA</MenuItem>
+                  <MenuItem value="BRI">BRI</MenuItem>
+                  <MenuItem value="MANDIRI">MANDIRI</MenuItem>
+                  <MenuItem value="BSI">BSI</MenuItem>
+                  <MenuItem value="BNI">BNI</MenuItem>
+                  <MenuItem value="BTN">BTN</MenuItem>
                 </Select>
               </FormControl>
             </Grid>

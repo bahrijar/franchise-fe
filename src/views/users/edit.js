@@ -16,7 +16,9 @@ import {
     FormHelperText,
     Grid,
     InputLabel,
+    MenuItem,
     OutlinedInput,
+    Select,
     Typography
 } from '@mui/material';
 
@@ -182,16 +184,24 @@ const EditUserPage = (...others) => {
                                         <Typography mb={1} variant="subtitle1">
                                             Nama Bank
                                         </Typography>
+
                                         <FormControl fullWidth error={Boolean(touched.bank_name && errors.bank_name)}>
-                                            <OutlinedInput
-                                                id="bank_name"
-                                                type="text"
-                                                value={values.bank_name}
+                                            <Select
+                                                labelId="demo-simple-select-label"
+                                                id="demo-simple-select"
                                                 name="bank_name"
-                                                onBlur={handleBlur}
-                                                onChange={handleChange}
+                                                placeholder="Pilih Bank"
+                                                value={values.bank_name}
                                                 size="small"
-                                            />
+                                                onChange={(e) => setFieldValue('bank_name', e.target.value)}
+                                            >
+                                                <MenuItem value="BCA">BCA</MenuItem>
+                                                <MenuItem value="BRI">BRI</MenuItem>
+                                                <MenuItem value="MANDIRI">MANDIRI</MenuItem>
+                                                <MenuItem value="BSI">BSI</MenuItem>
+                                                <MenuItem value="BNI">BNI</MenuItem>
+                                                <MenuItem value="BTN">BTN</MenuItem>
+                                            </Select>
                                             {touched.bank_name && errors.bank_name && (
                                                 <FormHelperText error id="standard-weight-helper-text-email-login">
                                                     {errors.bank_name}
